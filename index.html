@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Year 2027</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #fff4f1;
+      background:
+        radial-gradient(ellipse at 50% 35%, rgba(160, 25, 45, .55), transparent 55%),
+        linear-gradient(135deg, #180609, #510b19 48%, #21070d);
+    }
+    .glow {
+      position: fixed; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at center, transparent 20%, rgba(0,0,0,.38) 100%);
+    }
+    .snow {
+      position: fixed; top: -12vh; color: rgba(255,255,255,.85);
+      user-select: none; pointer-events: none;
+      animation: fall linear infinite;
+      text-shadow: 0 0 12px rgba(255,255,255,.6);
+    }
+    @keyframes fall {
+      to { transform: translate3d(var(--drift), 115vh, 0) rotate(360deg); }
+    }
+    main {
+      position: relative; z-index: 1;
+      width: min(90vw, 680px);
+      padding: 58px 28px 64px;
+      text-align: center;
+      border: 1px solid rgba(255,220,210,.25);
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(91,12,29,.72), rgba(29,5,12,.78));
+      box-shadow: 0 25px 90px rgba(0,0,0,.45), inset 0 0 35px rgba(255,180,160,.04);
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: #e8b8a9;
+      font: 11px/1.5 Arial, sans-serif;
+      letter-spacing: .38em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 9vw, 76px);
+      font-weight: normal;
+      letter-spacing: .07em;
+      color: #fff0e8;
+      text-shadow: 0 0 28px rgba(255,190,170,.2);
+    }
+    .line {
+      width: 76px; height: 1px; margin: 27px auto;
+      background: linear-gradient(90deg, transparent, #e6b49f, transparent);
+    }
+    p {
+      margin: 0 0 34px;
+      color: #e9c9c1;
+      font-size: clamp(15px, 2.5vw, 18px);
+      letter-spacing: .04em;
+    }
+    a {
+      display: inline-block;
+      min-width: 220px;
+      padding: 16px 30px;
+      border: 1px solid #e8b9a8;
+      border-radius: 999px;
+      color: #fff5ef;
+      background: linear-gradient(135deg, #a9253b, #741329);
+      text-decoration: none;
+      font: 12px Arial, sans-serif;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 28px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.18);
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    a:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(135deg, #bd3048, #8b1931);
+      box-shadow: 0 12px 35px rgba(0,0,0,.35), 0 0 25px rgba(220,100,120,.16);
+    }
+    .ornament {
+      position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
+      color: rgba(238,190,170,.8); font-size: 17px; letter-spacing: .8em;
+      white-space: nowrap;
+    }
+    @media (max-width: 480px) {
+      main { padding: 52px 20px; }
+      .eyebrow { letter-spacing: .25em; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow"></div>
+  <main>
+    <div class="ornament">✧ · ❄ · ✧</div>
+    <p class="eyebrow">A little New Year surprise</p>
+    <h1>2027</h1>
+    <div class="line"></div>
+    <p>Something special is waiting for you.</p>
+
+    <!-- ВСТАВЬ ССЫЛКУ НА СВОЮ ПРОГРАММУ ВМЕСТО URL_ТВОЕЙ_ПРОГРАММЫ -->
+    <a href="https://github.com/juliazahharkova-droid/new-year-2027-surprise/releases/download/v1.0.0/New.Year.2027.Surprise.Setup.1.0.0.exe" target="_blank" rel="noopener noreferrer">
+  Open your gift
+  </a>
+  </main>
+
+  <script>
+    const symbols = ["❄", "✧", "❅", "·"];
+    for (let i = 0; i < 48; i++) {
+      const flake = document.createElement("span");
+      flake.className = "snow";
+      flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      flake.style.left = Math.random() * 100 + "vw";
+      flake.style.fontSize = (8 + Math.random() * 15) + "px";
+      flake.style.opacity = .25 + Math.random() * .65;
+      flake.style.animationDuration = (9 + Math.random() * 17) + "s";
+      flake.style.animationDelay = (-Math.random() * 24) + "s";
+      flake.style.setProperty("--drift", (Math.random() * 150 - 75) + "px");
+      document.body.appendChild(flake);
+    }
+  </script>
+</body>
+</html>
